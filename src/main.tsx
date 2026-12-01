@@ -18,6 +18,23 @@ function SectionIcon({ icon }: { icon: string }) {
   return <span className={`section-icon section-icon-${icon}`} aria-hidden="true"><i /></span>
 }
 
+function HighlightCards({ items, firstStep = 2 }: {
+  items: Record<string, { title: string; description: string }>
+  firstStep?: number
+}) {
+  return (
+    <ul role="list" className="highlight-cards mt-9">
+      {Object.entries(items).map(([icon, highlight], index) => (
+        <li className="reveal" data-step={index + firstStep} key={icon}>
+          <SectionIcon icon={icon} />
+          <h3>{highlight.title}</h3>
+          <p>{highlight.description}</p>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 function App() {
   const [language, setLanguage] = useState<keyof typeof content>('pt')
   const [menuOpen, setMenuOpen] = useState(false)
@@ -143,24 +160,14 @@ function App() {
         <section className="lesson-section" id="aulas" tabIndex={-1} aria-labelledby="lessons-title">
           <div className="shell py-14 text-center sm:py-20" data-reveal>
             <SectionTitle id="lessons-title">{copy.lessons}</SectionTitle>
-            <ul role="list" className="lesson-highlights mt-9">
-              {Object.entries(copy.lessonHighlights).map(([icon, highlight], index) => (
-                <li className="reveal" data-step={index + 2} key={icon}>
-                  <SectionIcon icon={icon} />
-                  <h3>{highlight.title}</h3>
-                  <p>{highlight.description}</p>
-                </li>
-              ))}
-            </ul>
+            <HighlightCards items={copy.lessonHighlights} />
           </div>
         </section>
         <section className="method-section" id="metodo" tabIndex={-1} aria-labelledby="method-title">
-          <div className="shell section-row" data-reveal>
+          <div className="shell py-14 text-center sm:py-20" data-reveal>
             <SectionTitle id="method-title">{copy.method}</SectionTitle>
-            <div className="section-detail reveal" data-step="2">
-              <SectionIcon icon="book" />
-              <p>{copy.methodNote}</p>
-            </div>
+            <p className="reveal mx-auto mt-5 max-w-[52ch] leading-relaxed" data-step="2">{copy.methodNote}</p>
+            <HighlightCards items={copy.methodHighlights} firstStep={3} />
           </div>
         </section>
         <section className="shell section-row" id="valores" tabIndex={-1} aria-labelledby="pricing-title" data-reveal>

@@ -42,7 +42,21 @@ export const content = {
       },
     },
     method: 'Meu método',
-    methodNote: 'Em breve, vou compartilhar como conduzo minhas aulas de inglês.',
+    methodNote: 'Um ensino personalizado, dinâmico e focado no desenvolvimento das suas habilidades.',
+    methodHighlights: {
+      book: {
+        title: 'Conteúdo personalizado',
+        description: 'Aulas planejadas de acordo com seus objetivos e dificuldades.',
+      },
+      checklist: {
+        title: 'Aprendizado na prática',
+        description: 'Vocabulário, gramática e expressões aplicados a situações reais.',
+      },
+      chat: {
+        title: 'Inglês para a vida real',
+        description: 'Aprenda a utilizar o idioma com mais naturalidade e confiança.',
+      },
+    },
     studyPlan: 'Plano de estudos',
     studyPlanNote: 'Os detalhes do plano de estudos serão publicados aqui em breve.',
     pricing: 'Valores das aulas',
@@ -86,7 +100,21 @@ export const content = {
       },
     },
     method: 'My approach',
-    methodNote: 'I’ll soon share how I teach my English lessons.',
+    methodNote: 'Personalized, engaging instruction focused on building your English skills.',
+    methodHighlights: {
+      book: {
+        title: 'Personalized content',
+        description: 'Lessons designed around your goals and the areas you find challenging.',
+      },
+      checklist: {
+        title: 'Learning through practice',
+        description: 'Use vocabulary, grammar, and expressions in real-world situations.',
+      },
+      chat: {
+        title: 'English for real life',
+        description: 'Learn to use English more naturally and confidently.',
+      },
+    },
     studyPlan: 'Study plan',
     studyPlanNote: 'Details about the study plan will be posted here soon.',
     pricing: 'Lesson pricing',
