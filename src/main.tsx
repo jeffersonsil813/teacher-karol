@@ -190,7 +190,7 @@ function App() {
               <h3>{copy.planner.instructionsHeading}</h3>
               <p>{copy.planner.instructions}</p>
               {plannerUrl ? (
-                <a className="action mx-auto mt-2" href={plannerUrl}>
+                <a className="action mx-auto mt-2" href={plannerUrl} target="_blank" rel="noopener noreferrer">
                   {copy.planner.action}<span className="button-icon" aria-hidden="true">↗</span>
                 </a>
               ) : (
