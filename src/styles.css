@@ -107,7 +107,7 @@ nav button:hover { text-decoration: underline; text-underline-offset: .25em; }
 }
 
 .action { background: var(--green); color: var(--cream); padding: .9rem 1.4rem; }
-.action:hover { background: var(--terracotta); }
+.action:not(:disabled):hover { background: var(--terracotta); }
 .action:focus-visible { outline-color: var(--terracotta); }
 .hero { padding-block: clamp(3rem, 7vw, 6rem); }
 h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.045em; line-height: 1.03; }
@@ -193,6 +193,8 @@ h2 { font-size: clamp(2.3rem, 5.5vw, 4.65rem); }
 .method-section { background: var(--green); color: var(--cream); }
 .method-section .title-rays { color: #e4aa90; }
 .study-plan-section { background: #efe7d8; }
+.planner-copy { display: grid; justify-items: center; gap: .65rem; max-width: 60ch; line-height: 1.65; }
+.planner-copy h3 { font: 700 clamp(1.4rem, 3vw, 2rem)/1.2 var(--serif); text-wrap: balance; }
 .contact-section { background: #ecd0bf; }
 .skip-link { position: fixed; z-index: 20; top: .5rem; left: .5rem; padding: .75rem 1rem; background: var(--cream); transform: translateY(-150%); }
 .skip-link:focus { transform: none; }

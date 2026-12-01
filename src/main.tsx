@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { contact, content, projectName } from './content'
+import { contact, content, plannerUrl, projectName } from './content'
 import karolPortrait from './karol-portrait.jpg'
 import './styles.css'
 
@@ -178,11 +178,28 @@ function App() {
           </div>
         </section>
         <section className="study-plan-section" id="plano-de-estudos" tabIndex={-1} aria-labelledby="study-plan-title">
-          <div className="shell section-row" data-reveal>
+          <div className="shell py-14 text-center sm:py-20" data-reveal>
             <SectionTitle id="study-plan-title">{copy.studyPlan}</SectionTitle>
-            <div className="section-detail reveal" data-step="2">
-              <SectionIcon icon="calendar" />
-              <p>{copy.studyPlanNote}</p>
+            <div className="planner-copy reveal mx-auto mt-6" data-step="2">
+              <h3>{copy.planner.heading}</h3>
+              <p className="font-semibold">{copy.planner.lead}</p>
+              <p>{copy.planner.description}</p>
+            </div>
+            <h3 className="reveal mt-9 text-lg font-semibold" data-step="3">{copy.planner.choicesHeading}</h3>
+            <HighlightCards items={copy.planner.choices} firstStep={4} />
+            <div className="planner-copy reveal mx-auto mt-10" data-step="6">
+              <h3>{copy.planner.instructionsHeading}</h3>
+              <p>{copy.planner.instructions}</p>
+              {plannerUrl ? (
+                <a className="action mx-auto mt-2" href={plannerUrl}>
+                  {copy.planner.action}<span className="button-icon" aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                <>
+                  <button className="action mx-auto mt-2 disabled:cursor-default disabled:opacity-55" type="button" disabled>{copy.planner.action}</button>
+                  <p className="text-sm">{copy.planner.unavailable}</p>
+                </>
+              )}
             </div>
           </div>
         </section>

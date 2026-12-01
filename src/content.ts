@@ -4,6 +4,7 @@ export const contact: { number: string; messages: Record<'pt' | 'en', string> } 
 }
 
 export const projectName = 'Teacher Karol'
+export const plannerUrl: string = ''
 
 export const content = {
   pt: {
@@ -58,7 +59,21 @@ export const content = {
       },
     },
     studyPlan: 'Plano de estudos',
-    studyPlanNote: 'Os detalhes do plano de estudos serão publicados aqui em breve.',
+    planner: {
+      heading: 'Quer incluir o inglês na sua rotina?',
+      lead: 'Estude com organização, praticidade e do seu jeito!',
+      description: 'Com um planner personalizado, você organiza seus estudos de acordo com sua disponibilidade e seus objetivos.',
+      choicesHeading: 'Você escolhe:',
+      choices: {
+        calendar: { title: 'Quando estudar:', description: 'os dias da semana que deseja dedicar ao inglês.' },
+        checklist: { title: 'Quanto tempo estudar:', description: 'determine quantos minutos ou horas pode dedicar ao inglês diariamente.' },
+        book: { title: 'Como estudar:', description: 'as formas de aprendizagem que mais combinam com você.' },
+      },
+      instructionsHeading: 'Como funciona?',
+      instructions: 'Acesse o link, responda a um breve questionário sobre sua rotina e suas preferências e receba um planner de estudos criado especialmente para você!',
+      action: 'Quero meu planner',
+      unavailable: 'Link em breve.',
+    },
     pricing: 'Valores das aulas',
     pricingNote: 'Os valores das aulas serão divulgados em breve.',
     contact: 'Fale comigo',
@@ -116,7 +131,21 @@ export const content = {
       },
     },
     studyPlan: 'Study plan',
-    studyPlanNote: 'Details about the study plan will be posted here soon.',
+    planner: {
+      heading: 'Want to make English part of your routine?',
+      lead: 'Stay organized and study in a way that works for you!',
+      description: 'With a personalized study planner, you can organize your study time around your schedule and goals.',
+      choicesHeading: 'You choose:',
+      choices: {
+        calendar: { title: 'When to study:', description: 'which days of the week you want to dedicate to English.' },
+        checklist: { title: 'How long to study:', description: 'decide how many minutes or hours you can dedicate to English each day.' },
+        book: { title: 'How to study:', description: 'the ways of learning that work best for you.' },
+      },
+      instructionsHeading: 'How does it work?',
+      instructions: 'Follow the link and answer a short questionnaire about your routine and preferences to receive a study planner made just for you!',
+      action: 'Get my study planner',
+      unavailable: 'Link coming soon.',
+    },
     pricing: 'Lesson pricing',
     pricingNote: 'Lesson prices will be posted soon.',
     contact: 'Get in touch',
