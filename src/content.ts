@@ -7,7 +7,7 @@ export const contact: { number: string; messages: Record<'pt' | 'en', string> } 
 }
 
 export const projectName = 'Teacher Karol'
-export const plannerUrl: string = 'https://forms.fillout.com/t/cvZBnty2Nqus'
+export const plannerUrl: string = 'https://forms.fillout.com/t/hiLdrRVw9rus'
 
 export const content = {
   pt: {
