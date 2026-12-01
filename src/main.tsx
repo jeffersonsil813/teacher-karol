@@ -5,7 +5,9 @@ import './styles.css'
 
 function App() {
   const [language, setLanguage] = useState<keyof typeof content>('pt')
+  const [menuOpen, setMenuOpen] = useState(false)
   const page = useRef<HTMLDivElement>(null)
+  const menuToggle = useRef<HTMLButtonElement>(null)
   const copy = content[language]
   const message = contact.messages[language]
   const whatsapp = contact.number && message
@@ -38,6 +40,7 @@ function App() {
   }, [])
 
   function navigateTo(sectionId?: string) {
+    setMenuOpen(false)
     if (window.location.hash) {
       const { pathname, search } = window.location
       window.history.replaceState(window.history.state, '', pathname + search)
@@ -55,18 +58,43 @@ function App() {
   return (
     <div ref={page} id="top">
       <button className="skip-link" type="button" onClick={() => navigateTo('main')}>{copy.skip}</button>
-      <header className="site-header">
-        <div className="shell flex flex-wrap items-center justify-between gap-x-5 gap-y-4 py-5 sm:flex-nowrap">
-          <button className="brand" type="button" onClick={() => navigateTo()}>Teacher<span> Karol</span></button>
-          <nav className="order-last flex w-full flex-wrap gap-x-5 gap-y-2 text-sm sm:order-none sm:w-auto" aria-label={copy.navigation}>
-            <button type="button" onClick={() => navigateTo('aulas')}>{copy.lessons}</button>
-            <button type="button" onClick={() => navigateTo('metodo')}>{copy.method}</button>
-            <button type="button" onClick={() => navigateTo('valores')}>{copy.pricing}</button>
-            <button type="button" onClick={() => navigateTo('contato')}>{copy.contact}</button>
-          </nav>
-          <button className="language" type="button" aria-label={copy.language} onClick={() => setLanguage(language === 'pt' ? 'en' : 'pt')}>
+      <header className="site-header" onKeyDown={(event) => {
+        if (event.key === 'Escape' && menuOpen && menuToggle.current?.getClientRects().length) {
+          setMenuOpen(false)
+          menuToggle.current.focus()
+        }
+      }}>
+        <div className="shell flex flex-wrap items-center gap-x-2 py-5 lg:justify-between lg:gap-x-5">
+          <button className="brand mr-auto lg:mr-0" type="button" onClick={() => navigateTo()}>Teacher<span> Karol</span></button>
+          <button className="language lg:order-last" type="button" aria-label={copy.language} onClick={() => setLanguage(language === 'pt' ? 'en' : 'pt')}>
             {language === 'pt' ? 'EN' : 'PT'}
           </button>
+          <button
+            ref={menuToggle}
+            className="menu-toggle language"
+            type="button"
+            aria-label={menuOpen ? copy.closeMenu : copy.openMenu}
+            aria-controls="main-navigation"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            <span className="menu-icon" aria-hidden="true"><span /></span>
+          </button>
+          <nav
+            id="main-navigation"
+            className="site-navigation"
+            data-open={menuOpen}
+            aria-label={copy.navigation}
+          >
+            <div className="navigation-panel">
+              <div className="navigation-links">
+                <button type="button" onClick={() => navigateTo('aulas')}>{copy.lessons}</button>
+                <button type="button" onClick={() => navigateTo('metodo')}>{copy.method}</button>
+                <button type="button" onClick={() => navigateTo('valores')}>{copy.pricing}</button>
+                <button type="button" onClick={() => navigateTo('contato')}>{copy.contact}</button>
+              </div>
+            </div>
+          </nav>
         </div>
       </header>
 
@@ -75,7 +103,7 @@ function App() {
           <div className="hero-copy">
             <h1 id="hero-title" className="reveal">{copy.intro}<br /><em>{projectName}.</em></h1>
             <p className="reveal mt-6 text-lg" data-step="2">{copy.description}</p>
-            <button className="action reveal mt-8" data-step="3" type="button" onClick={() => navigateTo('aulas')}>{copy.cta}<span aria-hidden="true">↘</span></button>
+            <button className="action reveal mt-8" data-step="3" type="button" onClick={() => navigateTo('aulas')}>{copy.cta}<span className="button-icon" aria-hidden="true">↘</span></button>
           </div>
           <div className="portrait reveal" data-step="4">
             <div className="portrait-placeholder"><span>{copy.photo}</span></div>
@@ -102,7 +130,7 @@ function App() {
           <div className="shell py-20 sm:py-28" data-reveal>
             <h2 className="reveal" id="contact-title">{copy.contact}</h2>
             {whatsapp ? (
-              <a className="action reveal mt-6" data-step="2" href={whatsapp}>WhatsApp<span aria-hidden="true">↗</span></a>
+              <a className="action reveal mt-6" data-step="2" href={whatsapp}>WhatsApp<span className="button-icon" aria-hidden="true">↗</span></a>
             ) : (
               <p className="reveal mt-5" data-step="2">{copy.contactNote}</p>
             )}
