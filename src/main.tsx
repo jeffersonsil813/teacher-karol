@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { contact, content, plannerUrl, projectName } from './content'
-import karolPortrait from './karol-portrait.png'
+import karolPortrait from './karol-portrait.webp'
 import './styles.css'
 
 function SectionTitle({ id, children }: { id: string; children: string }) {
