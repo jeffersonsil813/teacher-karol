@@ -107,7 +107,7 @@ function App() {
       }}>
         <div className="shell flex flex-wrap items-center gap-x-2 py-5 lg:justify-between lg:gap-x-5">
           <button className="brand mr-auto lg:mr-0" type="button" onClick={() => navigateTo()}>
-            <span className="brand-sprig" aria-hidden="true"><i /><i /><i /></span>
+            <span className="brand-book" aria-hidden="true" />
             <span>Teacher <b>Karol</b></span>
           </button>
           <button className="language lg:order-last" type="button" aria-label={copy.language} onClick={() => setLanguage(language === 'pt' ? 'en' : 'pt')}>
