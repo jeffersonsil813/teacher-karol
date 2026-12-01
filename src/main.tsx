@@ -4,6 +4,20 @@ import { contact, content, projectName } from './content'
 import karolPortrait from './karol-portrait.jpg'
 import './styles.css'
 
+function SectionTitle({ id, children }: { id: string; children: string }) {
+  return (
+    <h2 className="section-title reveal" id={id}>
+      <span className="title-rays" aria-hidden="true"><i /><i /><i /></span>
+      <span>{children}</span>
+      <span className="title-rays" aria-hidden="true"><i /><i /><i /></span>
+    </h2>
+  )
+}
+
+function SectionIcon({ icon }: { icon: string }) {
+  return <span className={`section-icon section-icon-${icon}`} aria-hidden="true"><i /></span>
+}
+
 function App() {
   const [language, setLanguage] = useState<keyof typeof content>('pt')
   const [menuOpen, setMenuOpen] = useState(false)
@@ -66,7 +80,10 @@ function App() {
         }
       }}>
         <div className="shell flex flex-wrap items-center gap-x-2 py-5 lg:justify-between lg:gap-x-5">
-          <button className="brand mr-auto lg:mr-0" type="button" onClick={() => navigateTo()}>Teacher<span> Karol</span></button>
+          <button className="brand mr-auto lg:mr-0" type="button" onClick={() => navigateTo()}>
+            <span className="brand-sprig" aria-hidden="true"><i /><i /><i /></span>
+            <span>Teacher <b>Karol</b></span>
+          </button>
           <button className="language lg:order-last" type="button" aria-label={copy.language} onClick={() => setLanguage(language === 'pt' ? 'en' : 'pt')}>
             {language === 'pt' ? 'EN' : 'PT'}
           </button>
@@ -102,7 +119,7 @@ function App() {
       <main id="main" tabIndex={-1}>
         <section className="shell hero grid items-center gap-10 md:grid-cols-[1.2fr_1fr]" aria-labelledby="hero-title" data-reveal>
           <div className="hero-copy">
-            <h1 id="hero-title" className="reveal">{copy.intro}<br /><em>{projectName}.</em></h1>
+            <h1 id="hero-title" className="reveal">{copy.intro}<br /><em className="hero-name">{projectName}.</em></h1>
             <p className="reveal mt-6 text-lg" data-step="2">{copy.description}</p>
             <button className="action reveal mt-8" data-step="3" type="button" onClick={() => navigateTo('aulas')}>{copy.cta}<span className="button-icon" aria-hidden="true">↘</span></button>
           </div>
@@ -112,28 +129,42 @@ function App() {
         </section>
 
         <section className="lesson-section" id="aulas" tabIndex={-1} aria-labelledby="lessons-title">
-          <div className="shell section-row" data-reveal>
-            <h2 className="reveal" id="lessons-title">{copy.lessons}</h2>
-            <p className="reveal" data-step="2">{copy.lessonsNote}</p>
+          <div className="shell py-14 text-center sm:py-20" data-reveal>
+            <SectionTitle id="lessons-title">{copy.lessons}</SectionTitle>
+            <ul role="list" className="lesson-highlights mt-9 grid gap-y-7 sm:grid-cols-3">
+              {Object.entries(copy.lessonHighlights).map(([icon, label], index) => (
+                <li className="reveal" data-step={index + 2} key={icon}>
+                  <SectionIcon icon={icon} />
+                  <p>{label}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
         <section className="method-section" id="metodo" tabIndex={-1} aria-labelledby="method-title">
           <div className="shell section-row" data-reveal>
-            <h2 className="reveal" id="method-title">{copy.method}</h2>
-            <p className="reveal" data-step="2">{copy.methodNote}</p>
+            <SectionTitle id="method-title">{copy.method}</SectionTitle>
+            <div className="section-detail reveal" data-step="2">
+              <SectionIcon icon="book" />
+              <p>{copy.methodNote}</p>
+            </div>
           </div>
         </section>
         <section className="shell section-row" id="valores" tabIndex={-1} aria-labelledby="pricing-title" data-reveal>
-          <h2 className="reveal" id="pricing-title">{copy.pricing}</h2>
-          <p className="reveal" data-step="2">{copy.pricingNote}</p>
+          <SectionTitle id="pricing-title">{copy.pricing}</SectionTitle>
+          <div className="section-detail reveal" data-step="2">
+            <SectionIcon icon="tag" />
+            <p>{copy.pricingNote}</p>
+          </div>
         </section>
         <section className="contact-section text-center" id="contato" tabIndex={-1} aria-labelledby="contact-title">
           <div className="shell py-20 sm:py-28" data-reveal>
-            <h2 className="reveal" id="contact-title">{copy.contact}</h2>
+            <SectionTitle id="contact-title">{copy.contact}</SectionTitle>
+            <div className="section-detail reveal mt-5" data-step="2"><SectionIcon icon="chat" /></div>
             {whatsapp ? (
-              <a className="action reveal mt-6" data-step="2" href={whatsapp}>WhatsApp<span className="button-icon" aria-hidden="true">↗</span></a>
+              <a className="action reveal mt-3" data-step="3" href={whatsapp}>WhatsApp<span className="button-icon" aria-hidden="true">↗</span></a>
             ) : (
-              <p className="reveal mt-5" data-step="2">{copy.contactNote}</p>
+              <p className="reveal mt-3" data-step="3">{copy.contactNote}</p>
             )}
           </div>
         </section>
