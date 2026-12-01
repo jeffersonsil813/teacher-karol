@@ -18,11 +18,28 @@ export const content = {
     intro: 'Hello, eu sou\u00a0a',
     cta: 'Conheça as aulas',
     photo: 'Retrato da professora Karol',
-    lessons: 'Como funcionam as aulas',
+    lessons: 'Como funcionam as aulas?',
     lessonHighlights: {
-      laptop: 'Aulas individuais e online.',
-      chat: 'Inglês na prática, com conversação.',
-      calendar: 'Horários combinados com flexibilidade.',
+      laptop: {
+        title: 'Aulas 100% online',
+        description: 'Encontros individuais pelo Google Meet, com duração de 60 minutos.',
+      },
+      chat: {
+        title: 'Aprendizado personalizado',
+        description: 'Conteúdos e atividades planejados de acordo com seu nível e suas necessidades.',
+      },
+      book: {
+        title: 'Materiais personalizados',
+        description: 'Materiais exclusivos preparados para acompanhar seu aprendizado e suas aulas.',
+      },
+      checklist: {
+        title: 'Atividades semanais',
+        description: 'Atividades complementares para praticar inglês, revisar conteúdos e manter contato com o idioma durante a semana.',
+      },
+      calendar: {
+        title: 'Acompanhamento individual',
+        description: 'Horários combinados e acompanhamento da sua evolução ao longo do aprendizado.',
+      },
     },
     method: 'Meu método',
     methodNote: 'Em breve, vou compartilhar como conduzo minhas aulas de inglês.',
@@ -45,11 +62,28 @@ export const content = {
     intro: 'Hello, I’m',
     cta: 'Explore the lessons',
     photo: 'Portrait of Teacher Karol',
-    lessons: 'How lessons work',
+    lessons: 'How do lessons work?',
     lessonHighlights: {
-      laptop: 'One-on-one online lessons.',
-      chat: 'Practical English through conversation.',
-      calendar: 'Flexible scheduling.',
+      laptop: {
+        title: '100% online lessons',
+        description: 'One-on-one, 60-minute lessons on Google Meet.',
+      },
+      chat: {
+        title: 'Personalized learning',
+        description: 'Lesson content and activities tailored to your level and needs.',
+      },
+      book: {
+        title: 'Personalized materials',
+        description: 'Custom materials designed to support your learning and complement your lessons.',
+      },
+      checklist: {
+        title: 'Weekly activities',
+        description: 'Extra activities to practice English, review what you’ve learned, and stay engaged with the language throughout the week.',
+      },
+      calendar: {
+        title: 'Individual support',
+        description: 'We’ll agree on a schedule and track your progress as you learn.',
+      },
     },
     method: 'My approach',
     methodNote: 'I’ll soon share how I teach my English lessons.',

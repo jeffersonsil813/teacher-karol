@@ -143,11 +143,12 @@ function App() {
         <section className="lesson-section" id="aulas" tabIndex={-1} aria-labelledby="lessons-title">
           <div className="shell py-14 text-center sm:py-20" data-reveal>
             <SectionTitle id="lessons-title">{copy.lessons}</SectionTitle>
-            <ul role="list" className="lesson-highlights mt-9 grid gap-y-7 sm:grid-cols-3">
-              {Object.entries(copy.lessonHighlights).map(([icon, label], index) => (
+            <ul role="list" className="lesson-highlights mt-9">
+              {Object.entries(copy.lessonHighlights).map(([icon, highlight], index) => (
                 <li className="reveal" data-step={index + 2} key={icon}>
                   <SectionIcon icon={icon} />
-                  <p>{label}</p>
+                  <h3>{highlight.title}</h3>
+                  <p>{highlight.description}</p>
                 </li>
               ))}
             </ul>
