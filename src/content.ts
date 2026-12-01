@@ -1,6 +1,9 @@
 export const contact: { number: string; messages: Record<'pt' | 'en', string> } = {
-  number: '',
-  messages: { pt: '', en: '' },
+  number: '5512997598847',
+  messages: {
+    pt: 'Olá, professora Karol! Gostaria de saber mais sobre as aulas particulares de inglês. Você pode me contar como funcionam e quais são os valores?',
+    en: 'Hi, Teacher Karol! I’d like to learn more about your private English lessons. Could you tell me how they work and what they cost?',
+  },
 }
 
 export const projectName = 'Teacher Karol'
@@ -78,7 +81,7 @@ export const content = {
     pricingLead: 'Invista no seu aprendizado!',
     pricingNote: 'Entre em contato para saber os valores e tirar suas dúvidas.',
     contact: 'Fale comigo',
-    contactNote: 'Contato por WhatsApp em breve.',
+    contactNote: 'Tire suas dúvidas e saiba mais sobre as aulas.',
   },
   en: {
     lang: 'en-US',
@@ -151,6 +154,6 @@ export const content = {
     pricingLead: 'Invest in your learning!',
     pricingNote: 'Get in touch for pricing and answers to your questions.',
     contact: 'Get in touch',
-    contactNote: 'WhatsApp contact coming soon.',
+    contactNote: 'Get answers to your questions and learn more about the lessons.',
   },
 }

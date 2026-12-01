@@ -43,9 +43,7 @@ function App() {
   const menuToggle = useRef<HTMLButtonElement>(null)
   const copy = content[language]
   const message = contact.messages[language]
-  const whatsapp = contact.number && message
-    ? `https://wa.me/${contact.number}?text=${encodeURIComponent(message)}`
-    : null
+  const whatsapp = `https://wa.me/${contact.number}?text=${encodeURIComponent(message)}`
 
   useEffect(() => {
     document.documentElement.lang = copy.lang
@@ -208,11 +206,14 @@ function App() {
           <div className="shell py-20 sm:py-28" data-reveal>
             <SectionTitle id="contact-title">{copy.contact}</SectionTitle>
             <div className="section-detail reveal mt-5" data-step="2"><SectionIcon icon="chat" /></div>
-            {whatsapp ? (
-              <a className="action reveal mt-3" data-step="3" href={whatsapp}>WhatsApp<span className="button-icon" aria-hidden="true">↗</span></a>
-            ) : (
-              <p className="reveal mt-3" data-step="3">{copy.contactNote}</p>
-            )}
+            <p className="reveal mt-3" data-step="3">{copy.contactNote}</p>
+            <a className="action reveal mt-5" data-step="4" href={whatsapp} target="_blank" rel="noopener noreferrer">
+              <svg className="button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                <path d="M21 11.8a9 9 0 0 1-13.4 7.9L3 21l1.3-4.5A9 9 0 1 1 21 11.8Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+                <path d="M8.5 7.2c.4-.2.8 0 1 .4l1 2c.1.3 0 .6-.2.8l-.7.7c.7 1.4 1.8 2.5 3.2 3.2l.8-.8a.7.7 0 0 1 .8-.1l2 1c.4.2.6.6.4 1-.4 1.2-1.6 1.9-2.9 1.6a9.8 9.8 0 0 1-7-7c-.3-1.2.4-2.4 1.6-2.8Z" fill="currentColor" />
+              </svg>
+              WhatsApp
+            </a>
           </div>
         </section>
       </main>
