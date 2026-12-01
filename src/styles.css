@@ -145,10 +145,8 @@ h2 { font-size: clamp(2.3rem, 5.5vw, 4.65rem); }
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: center 35%;
   border-radius: inherit;
+  background-color: #e4aa90;
 }
 .section-row { display: grid; align-items: center; gap: 1.25rem; padding-block: clamp(3rem, 7vw, 6.5rem); }
 .section-row p { max-width: 34ch; line-height: 1.7; }
