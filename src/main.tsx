@@ -132,7 +132,7 @@ function App() {
         <section className="shell hero grid items-center gap-10 md:grid-cols-[1.2fr_1fr]" aria-labelledby="hero-title" data-reveal>
           <div className="hero-copy">
             <h1 id="hero-title" className="reveal">{copy.intro}<br /><em className="hero-name">{projectName}.</em></h1>
-            <p className="reveal mt-6 text-lg" data-step="2">{copy.description}</p>
+            <p className="reveal mt-6 text-lg" data-step="2">{copy.heroDescription}</p>
             <button className="action reveal mt-8" data-step="3" type="button" onClick={() => navigateTo('aulas')}>{copy.cta}<span className="button-icon" aria-hidden="true">↘</span></button>
           </div>
           <div className="portrait reveal" data-step="4">

@@ -9,6 +9,7 @@ export const content = {
   pt: {
     lang: 'pt-BR',
     description: 'Aulas particulares de inglês com a professora Karol.',
+    heroDescription: 'Aprenda inglês com aulas particulares, personalizadas e pensadas para seus objetivos.',
     language: 'Ver esta página em inglês',
     navigation: 'Menu principal',
     openMenu: 'Abrir menu',
@@ -35,6 +36,7 @@ export const content = {
   en: {
     lang: 'en-US',
     description: 'Private English lessons with Karol.',
+    heroDescription: 'Learn English with private lessons tailored to your goals.',
     language: 'View this page in Brazilian Portuguese',
     navigation: 'Main navigation',
     openMenu: 'Open menu',
