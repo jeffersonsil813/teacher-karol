@@ -4,10 +4,10 @@
   --cream: #fbf5e9;
   --green: #213d32;
   --terracotta: #994735;
-  --serif: Georgia, "Times New Roman", serif;
+  --page-font: "Roboto", system-ui, sans-serif;
   background: var(--cream);
   color: var(--green);
-  font-family: system-ui, sans-serif;
+  font-family: var(--page-font);
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
@@ -27,7 +27,7 @@ button { cursor: pointer; }
     .site-header::before { transition: background-color 180ms ease; }
   }
 }
-.brand { display: inline-flex; align-items: center; gap: .4rem; font: 700 clamp(1.2rem, 4vw, 1.5rem) var(--serif); white-space: nowrap; }
+.brand { display: inline-flex; align-items: center; gap: .4rem; font: 700 clamp(1.2rem, 4vw, 1.5rem) var(--page-font); white-space: nowrap; }
 .brand b, .brand-book { color: var(--terracotta); }
 .brand-book {
   position: relative;
@@ -125,11 +125,19 @@ nav button:hover { text-decoration: underline; text-underline-offset: .25em; }
 .action:not(:disabled):hover { background: var(--terracotta); }
 .action:focus-visible { outline-color: var(--terracotta); }
 .hero { padding-block: clamp(3rem, 7vw, 6rem); }
-h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.045em; line-height: 1.03; }
+h1, h2 { font-weight: 700; letter-spacing: -.035em; line-height: 1.08; }
 .hero-copy { min-width: 0; container-type: inline-size; }
 h1 { font-size: clamp(2rem, 13cqi, 5.75rem); text-wrap: balance; }
 h1 em { color: var(--terracotta); }
-.hero-name { position: relative; display: inline-block; white-space: nowrap; }
+.hero-name {
+  position: relative;
+  display: inline-block;
+  font-family: "Dancing Script", "Segoe Script", cursive;
+  font-style: normal;
+  letter-spacing: normal;
+  line-height: 1.15;
+  white-space: nowrap;
+}
 .hero-name::after { content: ""; position: absolute; inset: auto 4% -.13em 55%; height: .16em; border-top: .045em solid currentColor; border-radius: 50%; }
 h2 { font-size: clamp(2.3rem, 5.5vw, 4.65rem); }
 .portrait { width: min(100%, 27rem); justify-self: center; padding: .65rem; border: 1px solid #bb7968; border-radius: 50% 50% .5rem .5rem / 40% 40% .5rem .5rem; }
@@ -172,7 +180,7 @@ h2 { font-size: clamp(2.3rem, 5.5vw, 4.65rem); }
   box-shadow: 0 4px 14px rgb(33 61 50 / 5%);
 }
 .highlight-cards .section-icon { border-radius: 50%; background: #f1e2d3; }
-.highlight-cards h3 { font: 700 1.3rem/1.2 var(--serif); text-wrap: balance; }
+.highlight-cards h3 { font-size: 1.3rem; font-weight: 700; line-height: 1.2; text-wrap: balance; }
 .highlight-cards p { max-width: 36ch; line-height: 1.6; }
 @media (min-width: 40rem) {
   .highlight-cards li { width: calc((100% - 1rem) / 2); }
@@ -209,7 +217,7 @@ h2 { font-size: clamp(2.3rem, 5.5vw, 4.65rem); }
 .method-section .title-rays { color: #e4aa90; }
 .study-plan-section { background: #efe7d8; }
 .planner-copy { display: grid; justify-items: center; gap: .65rem; max-width: 60ch; line-height: 1.65; }
-.planner-copy h3 { font: 700 clamp(1.4rem, 3vw, 2rem)/1.2 var(--serif); text-wrap: balance; }
+.planner-copy h3 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; line-height: 1.2; text-wrap: balance; }
 .contact-section { background: #ecd0bf; }
 .skip-link { position: fixed; z-index: 20; top: .5rem; left: .5rem; padding: .75rem 1rem; background: var(--cream); transform: translateY(-150%); }
 .skip-link:focus { transform: none; }
