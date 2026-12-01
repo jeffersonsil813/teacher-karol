@@ -174,6 +174,7 @@ function App() {
           <SectionTitle id="pricing-title">{copy.pricing}</SectionTitle>
           <div className="section-detail reveal" data-step="2">
             <SectionIcon icon="tag" />
+            <p className="font-semibold">{copy.pricingLead}</p>
             <p>{copy.pricingNote}</p>
           </div>
         </section>
