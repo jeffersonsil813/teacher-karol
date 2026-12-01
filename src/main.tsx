@@ -66,14 +66,14 @@ function App() {
 
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue
-        entry.target.setAttribute('data-visible', '')
-        observer.unobserve(entry.target)
+        const viewportBottom = entry.rootBounds?.bottom ?? window.innerHeight
+        const hasReachedViewport = entry.isIntersecting || entry.boundingClientRect.top < viewportBottom
+        entry.target.toggleAttribute('data-visible', hasReachedViewport)
       }
-    }, { threshold: 0.12 })
+    }, { rootMargin: '0px 0px -24px 0px' })
 
     container.setAttribute('data-motion-ready', '')
-    container.querySelectorAll('[data-reveal]').forEach((group) => observer.observe(group))
+    container.querySelectorAll('[data-reveal] .reveal').forEach((element) => observer.observe(element))
     return () => {
       observer.disconnect()
       container.removeAttribute('data-motion-ready')
