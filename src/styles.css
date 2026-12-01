@@ -141,6 +141,7 @@ h2 { font-size: clamp(2.3rem, 5.5vw, 4.65rem); }
 .section-icon-tag::after { width: .4rem; height: .4rem; border: 2px solid; border-radius: 50%; transform: translate(.65rem, -.3rem); }
 .method-section { background: var(--green); color: var(--cream); }
 .method-section .title-rays { color: #e4aa90; }
+.study-plan-section { background: #efe7d8; }
 .contact-section { background: #ecd0bf; }
 .skip-link { position: fixed; z-index: 2; top: .5rem; left: .5rem; padding: .75rem 1rem; background: var(--cream); transform: translateY(-150%); }
 .skip-link:focus { transform: none; }

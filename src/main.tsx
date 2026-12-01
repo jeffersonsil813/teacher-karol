@@ -109,6 +109,7 @@ function App() {
                 <button type="button" onClick={() => navigateTo('aulas')}>{copy.lessons}</button>
                 <button type="button" onClick={() => navigateTo('metodo')}>{copy.method}</button>
                 <button type="button" onClick={() => navigateTo('valores')}>{copy.pricing}</button>
+                <button type="button" onClick={() => navigateTo('plano-de-estudos')}>{copy.studyPlan}</button>
                 <button type="button" onClick={() => navigateTo('contato')}>{copy.contact}</button>
               </div>
             </div>
@@ -155,6 +156,15 @@ function App() {
           <div className="section-detail reveal" data-step="2">
             <SectionIcon icon="tag" />
             <p>{copy.pricingNote}</p>
+          </div>
+        </section>
+        <section className="study-plan-section" id="plano-de-estudos" tabIndex={-1} aria-labelledby="study-plan-title">
+          <div className="shell section-row" data-reveal>
+            <SectionTitle id="study-plan-title">{copy.studyPlan}</SectionTitle>
+            <div className="section-detail reveal" data-step="2">
+              <SectionIcon icon="calendar" />
+              <p>{copy.studyPlanNote}</p>
+            </div>
           </div>
         </section>
         <section className="contact-section text-center" id="contato" tabIndex={-1} aria-labelledby="contact-title">
