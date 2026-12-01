@@ -21,6 +21,7 @@ function SectionIcon({ icon }: { icon: string }) {
 function App() {
   const [language, setLanguage] = useState<keyof typeof content>('pt')
   const [menuOpen, setMenuOpen] = useState(false)
+  const [hasScrolled, setHasScrolled] = useState(false)
   const page = useRef<HTMLDivElement>(null)
   const menuToggle = useRef<HTMLButtonElement>(null)
   const copy = content[language]
@@ -33,6 +34,16 @@ function App() {
     document.documentElement.lang = copy.lang
     document.querySelector('meta[name="description"]')?.setAttribute('content', copy.description)
   }, [copy])
+
+  useEffect(() => {
+    function updateHeader() {
+      setHasScrolled(window.scrollY > 0)
+    }
+
+    updateHeader()
+    window.addEventListener('scroll', updateHeader, { passive: true })
+    return () => window.removeEventListener('scroll', updateHeader)
+  }, [])
 
   useEffect(() => {
     const container = page.current
@@ -73,7 +84,7 @@ function App() {
   return (
     <div ref={page} id="top">
       <button className="skip-link" type="button" onClick={() => navigateTo('main')}>{copy.skip}</button>
-      <header className="site-header" onKeyDown={(event) => {
+      <header className="site-header" data-scrolled={hasScrolled} onKeyDown={(event) => {
         if (event.key === 'Escape' && menuOpen && menuToggle.current?.getClientRects().length) {
           setMenuOpen(false)
           menuToggle.current.focus()

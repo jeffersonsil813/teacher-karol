@@ -15,7 +15,18 @@ a, button { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 .shell { width: min(70rem, 100% - clamp(2rem, 8vw, 8rem)); margin-inline: auto; }
-.site-header { position: sticky; top: 0; z-index: 10; background: var(--cream); border-bottom: 1px solid #ded4c6; }
+.site-header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #ded4c6; }
+.site-header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--cream); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header::before {
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    backdrop-filter: blur(18px) saturate(145%);
+  }
+  .site-header[data-scrolled="true"]::before { background-color: rgb(251 245 233 / 80%); }
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header::before { transition: background-color 180ms ease; }
+  }
+}
 .brand { display: inline-flex; align-items: center; gap: .4rem; font: 700 clamp(1.2rem, 4vw, 1.5rem) var(--serif); white-space: nowrap; }
 .brand b, .brand-sprig { color: var(--terracotta); }
 .brand-sprig { position: relative; display: block; width: 1.5rem; height: 1.5rem; }
@@ -62,7 +73,14 @@ nav button:hover { text-decoration: underline; text-underline-offset: .25em; }
     display: grid;
     grid-template-rows: 0fr;
     background: var(--cream);
-    transition: grid-template-rows 250ms ease;
+    transition: grid-template-rows 250ms ease, background-color 180ms ease;
+  }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .site-header[data-scrolled="true"] .site-navigation {
+      background-color: rgb(251 245 233 / 80%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      backdrop-filter: blur(18px) saturate(145%);
+    }
   }
   .site-navigation[data-open="true"] { grid-template-rows: 1fr; }
   .navigation-panel { min-height: 0; overflow: clip; }
