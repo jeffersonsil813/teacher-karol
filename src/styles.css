@@ -10,12 +10,12 @@
   font-family: system-ui, sans-serif;
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 a, button { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 .shell { width: min(70rem, 100% - clamp(2rem, 8vw, 8rem)); margin-inline: auto; }
-.site-header { border-bottom: 1px solid #ded4c6; }
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--cream); border-bottom: 1px solid #ded4c6; }
 .brand { display: inline-flex; align-items: center; gap: .4rem; font: 700 clamp(1.2rem, 4vw, 1.5rem) var(--serif); white-space: nowrap; }
 .brand b, .brand-sprig { color: var(--terracotta); }
 .brand-sprig { position: relative; display: block; width: 1.5rem; height: 1.5rem; }
@@ -57,9 +57,11 @@ nav button:hover { text-decoration: underline; text-underline-offset: .25em; }
 
 @media (width < 64rem) {
   .site-navigation {
+    position: absolute;
+    inset: 100% 0 auto;
     display: grid;
     grid-template-rows: 0fr;
-    width: 100%;
+    background: var(--cream);
     transition: grid-template-rows 250ms ease;
   }
   .site-navigation[data-open="true"] { grid-template-rows: 1fr; }
@@ -67,7 +69,10 @@ nav button:hover { text-decoration: underline; text-underline-offset: .25em; }
   .navigation-links {
     flex-direction: column;
     gap: 0;
-    margin-top: 1rem;
+    margin-inline: auto;
+    width: min(70rem, 100% - clamp(2rem, 8vw, 8rem));
+    max-height: calc(100dvh - 6rem);
+    overflow-y: auto;
     border-top: 1px solid #ded4c6;
     padding: .5rem .5rem 0;
     opacity: 0;
@@ -143,7 +148,7 @@ h2 { font-size: clamp(2.3rem, 5.5vw, 4.65rem); }
 .method-section .title-rays { color: #e4aa90; }
 .study-plan-section { background: #efe7d8; }
 .contact-section { background: #ecd0bf; }
-.skip-link { position: fixed; z-index: 2; top: .5rem; left: .5rem; padding: .75rem 1rem; background: var(--cream); transform: translateY(-150%); }
+.skip-link { position: fixed; z-index: 20; top: .5rem; left: .5rem; padding: .75rem 1rem; background: var(--cream); transform: translateY(-150%); }
 .skip-link:focus { transform: none; }
 
 @media (min-width: 48rem) {
