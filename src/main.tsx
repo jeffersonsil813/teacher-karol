@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { contact, content, projectName } from './content'
+import karolPortrait from './karol-portrait.jpg'
 import './styles.css'
 
 function App() {
@@ -106,7 +107,7 @@ function App() {
             <button className="action reveal mt-8" data-step="3" type="button" onClick={() => navigateTo('aulas')}>{copy.cta}<span className="button-icon" aria-hidden="true">↘</span></button>
           </div>
           <div className="portrait reveal" data-step="4">
-            <div className="portrait-placeholder"><span>{copy.photo}</span></div>
+            <img className="portrait-image" src={karolPortrait} alt={copy.photo} width={960} height={1280} fetchPriority="high" />
           </div>
         </section>
 

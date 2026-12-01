@@ -87,15 +87,15 @@ h1 { font-size: clamp(2rem, 13cqi, 5.75rem); text-wrap: balance; }
 h1 em { color: var(--terracotta); }
 h2 { font-size: clamp(2.3rem, 5.5vw, 4.65rem); }
 .portrait { width: min(100%, 27rem); justify-self: center; padding: .65rem; border: 1px solid #bb7968; border-radius: 50% 50% .5rem .5rem / 40% 40% .5rem .5rem; }
-.portrait-placeholder {
-  display: grid;
-  place-items: end center;
+.portrait-image {
+  display: block;
+  width: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
-  padding: 1rem;
+  object-fit: cover;
+  object-position: center 35%;
   border-radius: inherit;
-  background: radial-gradient(ellipse at 38% 32%, #f6d4b7, transparent 60%), linear-gradient(145deg, #e4aa90, #bb7968);
 }
-.portrait-placeholder span { background: var(--cream); border-radius: 999px; padding: .55rem .9rem; text-align: center; font-size: .85rem; }
 .section-row { display: grid; align-items: center; gap: 1.25rem; padding-block: clamp(3rem, 7vw, 6.5rem); }
 .section-row p { max-width: 34ch; line-height: 1.7; }
 .lesson-section { background: #efe7d8; }
